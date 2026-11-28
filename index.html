@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARCO CLEANING SERVICES - Professional Cleaning Company</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <span>MARCO</span> CLEANING SERVICES
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-contact">
+                <p><a href="tel:+2348110377865">+2348110377865</a></p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <h1>Professional Cleaning Services</h1>
+            <p>We provide reliable and thorough cleaning solutions for your home and business</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About MARCO CLEANING SERVICES</h2>
+            <p>MARCO CLEANING SERVICES is a trusted provider of professional cleaning solutions across the region. We are committed to delivering high-quality cleaning services that exceed your expectations.</p>
+            <p>With years of experience in the industry, our trained professionals use eco-friendly products and modern equipment to ensure your space is cleaned to the highest standards.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Residential Cleaning</h3>
+                    <p>Thorough cleaning for homes, apartments, and villas. Customized cleaning plans to suit your needs.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Commercial Cleaning</h3>
+                    <p>Office cleaning, retail space maintenance, and business premises cleaning services.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Deep Cleaning</h3>
+                    <p>Comprehensive deep cleaning services including carpets, upholstery, and hard-to-reach areas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section>
+        <div class="container">
+            <h2>Contact MARCO CLEANING SERVICES</h2>
+            <p>Get in touch with us today for a free quote or to book our services.</p>
+            
+            <div class="contact-container">
+                <p>We're here to help with all your cleaning needs.</p>
+                
+                <div class="contact-details">
+                    <p><strong>Phone:</strong> <a href="tel:+2348110377865">+2348110377865</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:marcocleaningservices@gmail.com">marcocleaningservices@gmail.com</a></p>
+                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/2348110377865">2348110377865</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button (using inline script since HTML doesn't easily import JS modules at bottom) -->
+    <div id="floating-whatsapp"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MARCO CLEANING SERVICES. All rights reserved.</p>
+            <p><a href="tel:+2348110377865">+2348110377865</a></p>
+            <p><a href="mailto:marcocleaningservices@gmail.com">marcocleaningservices@gmail.com</a></p>
+            <div class="social-links">
+                <a href="https://wa.me/2348110377865" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ES Module: Import company configuration -->
+    <script type="module">
+        import { company, getPhoneLink, getMailtoLink, getWhatsAppLink, getFloatingWhatsAppButton } from './src/data/company.js';
+        
+        // Set the document title from company name
+        document.title = `${company.name} - Professional Cleaning Services`;
+        
+        // Populate floating WhatsApp button
+        const floatingWhatsappContainer = document.getElementById('floating-whatsapp');
+        if (floatingWhatsappContainer) {
+            floatingWhatsappContainer.innerHTML = getFloatingWhatsAppButton();
+        }
+        
+        // Update footer links
+        const footerPhone = document.querySelector('footer p:first-child a');
+        const footerEmail = document.querySelector('footer p:nth-child(2) a');
+        const footerWhatsApp = document.querySelector('footer .social-links a');
+        
+        if (footerPhone) footerPhone.href = `tel:${company.phone}`;
+        if (footerEmail) { footerEmail.href = `mailto:${company.email}`; footerEmail.textContent = company.email; }
+        if (footerWhatsApp) { 
+            footerWhatsApp.href = company.whatsappUrl; 
+            footerWhatsApp.textContent = 'WhatsApp';
+        }
+        
+        // console.log('Company config loaded:', company);
+    </script>
+</body>
+</html>

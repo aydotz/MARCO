@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact MARCO CLEANING SERVICES</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <span>MARCO</span> CLEANING SERVICES
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section ( simplified for contact page ) -->
+    <section class="hero">
+        <div>
+            <h1>Contact Us</h1>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section>
+        <div class="container">
+            <div class="contact-container">
+                <h2>Get in Touch</h2>
+                <p>We'd love to hear from you. Whether you have a question about our services or want to book a cleaning appointment, please get in touch.</p>
+                
+                <div class="contact-details">
+                    <h3>Contact Information</h3>
+                    
+                    <p><strong>Company:</strong> MARCO CLEANING SERVICES</p>
+                    
+                    <p><strong>Phone:</strong> 
+                        <a href="tel:+2348110377865">+2348110377865</a>
+                    </p>
+                    
+                    <p><strong>Email:</strong> 
+                        <a href="mailto:marcocleaningservices@gmail.com">marcocleaningservices@gmail.com</a>
+                    </p>
+                    
+                    <p><strong>WhatsApp:</strong> 
+                        <a href="https://wa.me/2348110377865">2348110377865</a>
+                        <br>
+                        <small>Click to start a chat on WhatsApp</small>
+                    </p>
+                    
+                    <!-- WhatsApp Enquiry Form -->
+                    <div class="whatsapp-enquiry" style="margin-top: 2rem; padding: 1.5rem; background: #f1f8e9; border-radius: 8; max-width: 500px; margin: 2rem auto;">
+                        <h3>Send a WhatsApp Enquiry</h3>
+                        <p>Fill in the form below and we'll get back to you shortly.</p>
+                        
+                        <form class="enquiry-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; padding: 0.8rem; background: #388e3c; color: white; border: none; border-radius: 4; cursor: pointer;">Send Enquiry</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Pre-filled WhatsApp Link -->
+                    <p style="margin-top: 1rem;">
+                        <a href="https://wa.me/2348110377865?text=Hello%20MARCO%20CLEANING%20SERVICES,%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">
+                            <button style="background: #25d366; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4; cursor: pointer;">
+                                Start WhatsApp Chat
+                            </button>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MARCO CLEANING SERVICES. All rights reserved.</p>
+            <p><a href="tel:+2348110377865">+2348110377865</a></p>
+            <p><a href="mailto:marcocleaningservices@gmail.com">marcocleaningservices@gmail.com</a></p>
+            <div class="social-links">
+                <a href="https://wa.me/2348110377865" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ES Module: Import company configuration -->
+    <script type="module">
+        import { company } from './src/data/company.js';
+        
+        // Update contact details from centralized config
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update WhatsApp link with pre-filled message
+            const whatsappLink = document.querySelector('a[href*="wa.me"]');
+            if (whatsappLink && !whatsappLink.getAttribute('data-initialized')) {
+                whatsappLink.href = `${company.whatsappUrl}?text=${encodeURIComponent(company.whatsappMessage)}`;
+                whatsappLink.setAttribute('data-initialized', 'true');
+            }
+            
+            // Update footer
+            const footerPhone = document.querySelector('footer p:first-child a');
+            const footerEmail = document.querySelector('footer p:nth-child(2) a');
+            const footerWhatsApp = document.querySelector('footer .social-links a');
+            
+            if (footerPhone) {
+                footerPhone.textContent = company.phone;
+                footerPhone.href = `tel:${company.phone}`;
+            }
+            if (footerEmail) {
+                footerEmail.textContent = company.email;
+                footerEmail.href = `mailto:${company.email}`;
+            }
+            if (footerWhatsApp) {
+                footerWhatsApp.href = company.whatsappUrl;
+            }
+        });
+    </script>
+</body>
+</html>
