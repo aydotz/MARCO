@@ -21,9 +21,6 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
-            <div class="header-contact">
-                <p><a href="tel:+2348110377865">+2348110377865</a></p>
-            </div>
         </div>
     </header>
 
@@ -38,9 +35,23 @@
     <!-- About Section -->
     <section id="about">
         <div class="container">
-            <h2>About MARCO CLEANING SERVICES</h2>
-            <p>MARCO CLEANING SERVICES is a trusted provider of professional cleaning solutions across the region. We are committed to delivering high-quality cleaning services that exceed your expectations.</p>
-            <p>With years of experience in the industry, our trained professionals use eco-friendly products and modern equipment to ensure your space is cleaned to the highest standards.</p>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1576045016898-5b01e44c6e2d?w=800&h=500&fit=crop" 
+                         alt="Professional cleaner standing in a spotless modern kitchen, holding cleaning supplies, smiling"
+                         loading="lazy">
+                </div>
+                <div class="about-text">
+                    <h2>About MARCO CLEANING SERVICES</h2>
+                    <p>MARCO CLEANING SERVICES is a trusted provider of professional cleaning solutions across the region. We are committed to delivering high-quality cleaning services that exceed your expectations.</p>
+                    <p>With years of experience in the industry, our trained professionals use eco-friendly products and modern equipment to ensure your space is cleaned to the highest standards.</p>
+                    <div class="whatsapp-btn">
+                        <a href="https://wa.me/2348110377865?text=Hello%20MARCO%20CLEANING%20SERVICES,%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">
+                            Start WhatsApp Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -50,16 +61,22 @@
             <h2>Our Services</h2>
             <div class="services-grid">
                 <div class="service-card">
+                    <div class="service-img" style="background: url('https://images.unsplash.com/photo-1600192226529-7c29c8c2e8c8?w=500&h=300&fit=crop');"></div>
                     <h3>Residential Cleaning</h3>
                     <p>Thorough cleaning for homes, apartments, and villas. Customized cleaning plans to suit your needs.</p>
+                    <a href="#" class="btn">Learn More</a>
                 </div>
                 <div class="service-card">
+                    <div class="service-img" style="background: url('https://images.unsplash.com/photo-1581091011124-2f01388cbe75?w=500&h=300&fit=crop');"></div>
                     <h3>Commercial Cleaning</h3>
                     <p>Office cleaning, retail space maintenance, and business premises cleaning services.</p>
+                    <a href="#" class="btn">Learn More</a>
                 </div>
                 <div class="service-card">
+                    <div class="service-img" style="background: url('https://images.unsplash.com/photo-1552519507-da3b145e6118?w=500&h=300&fit=crop');"></div>
                     <h3>Deep Cleaning</h3>
                     <p>Comprehensive deep cleaning services including carpets, upholstery, and hard-to-reach areas.</p>
+                    <a href="#" class="btn">Learn More</a>
                 </div>
             </div>
         </div>
@@ -83,7 +100,7 @@
         </div>
     </section>
 
-    <!-- Floating WhatsApp Button (using inline script since HTML doesn't easily import JS modules at bottom) -->
+    <!-- Floating WhatsApp Button -->
     <div id="floating-whatsapp"></div>
 
     <!-- Footer -->
@@ -100,7 +117,7 @@
 
     <!-- ES Module: Import company configuration -->
     <script type="module">
-        import { company, getPhoneLink, getMailtoLink, getWhatsAppLink, getFloatingWhatsAppButton } from './src/data/company.js';
+        import { company, getFloatingWhatsAppButton } from './src/data/company.js';
         
         // Set the document title from company name
         document.title = `${company.name} - Professional Cleaning Services`;
