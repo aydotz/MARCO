@@ -114,7 +114,7 @@ nav .container {
 /* --- Hero Section */
 .hero {
     height: 100vh;
-    background: linear-gradient(rgba(45, 90, 39, 0.7), rgba(45, 90, 39, 0.7)), url('https://images.unsplash.com/photo-1576045016898-5b01e44c6e2d?w=1600&h=800&fit=crop');
+    background: linear-gradient(rgba(45, 90, 39, 0.8), rgba(45, 90, 39, 0.8)), url('src/images/homepage.jpg');
     background-size: cover;
     background-position: center;
     display: flex;
